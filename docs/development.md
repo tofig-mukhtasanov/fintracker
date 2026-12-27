@@ -178,9 +178,13 @@ size the landing page reserves for it.
 and 430 px) from one demo and writes `e2e/layout-report/`: a screenshot per
 page and width with each finding outlined, `summary.md` and `report.json`.
 It flags pages that scroll sideways, elements past the screen edge, text cut
-off without an ellipsis, labels, amounts or dates that wrap, text squeezed
-to about one word per line, and headings with a lonely last word; text
-truncated with an ellipsis is listed as info. It reports instead of failing.
+off without an ellipsis, labels, amounts or dates that wrap, words broken in
+the middle, dates and amounts split inside running text, text squeezed to
+about one word per line or into a narrow column beside a button, a lonely
+last word or a line that starts with a `·`, parts of a `·` list that break
+inside themselves or leave one word alone, and a wrapped row that leaves one
+item alone; text truncated with an ellipsis is listed as info. It reports
+instead of failing.
 `LAYOUT_WIDTHS=320` and `LAYOUT_PAGES=home,budgets` narrow a run.
 
 ## Layout
