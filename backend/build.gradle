@@ -20,7 +20,7 @@ sourceSets {
     }
 }
 
-group = 'me.t0fig'
+group = 'me.tofig'
 version = '1.0.0'
 
 java {

@@ -5,7 +5,7 @@ material committed to this repository:
 
 | Path | What | Licence |
 |---|---|---|
-| `backend/src/main/java/me/t0fig/fintracker/model/repetition/`, `model/Repetition.java` | The recurring-transaction model, adapted from BudgetMaster | MIT, below |
+| `backend/src/main/java/me/tofig/fintracker/model/repetition/`, `model/Repetition.java` | The recurring-transaction model, adapted from BudgetMaster | MIT, below |
 | `backend/src/main/resources/fonts/` | Noto Sans, embedded in the PDF reports | SIL Open Font License 1.1, `OFL.txt` in that folder |
 | `volumes/keycloak/themes/fintracker/` | The sign-in theme: two templates modified from Keycloak, the Inter typeface and two Lucide icons | Apache License 2.0, SIL Open Font License 1.1 and ISC; see `NOTICE.md` in that folder |
 

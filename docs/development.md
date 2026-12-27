@@ -190,7 +190,7 @@ instead of failing.
 ## Layout
 
 ```
-backend/        Spring Boot API, package me.t0fig.fintracker
+backend/        Spring Boot API, package me.tofig.fintracker
   controller/   REST endpoints under /api/v1, account-owned ones under
                 /api/v1/accounts/{accountId}/
   service/      business logic and transaction boundaries

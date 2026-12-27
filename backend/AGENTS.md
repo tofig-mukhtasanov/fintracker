@@ -1,6 +1,6 @@
 # Backend
 
-Spring Boot 4.1 on Java 21, package `me.t0fig.fintracker`, persistence with
+Spring Boot 4.1 on Java 21, package `me.tofig.fintracker`, persistence with
 jOOQ. Match the existing code; do not modernize it in passing.
 
 ## Layering

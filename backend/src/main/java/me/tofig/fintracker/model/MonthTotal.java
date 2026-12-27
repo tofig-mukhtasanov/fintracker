@@ -1,0 +1,12 @@
+package me.tofig.fintracker.model;
+
+import java.math.BigDecimal;
+import java.time.YearMonth;
+import me.tofig.fintracker.model.dto.MonthTotalDTO;
+
+public record MonthTotal(YearMonth month, BigDecimal income, BigDecimal spending) {
+
+  public MonthTotalDTO toDTO() {
+    return new MonthTotalDTO(month.toString(), income, spending);
+  }
+}
