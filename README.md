@@ -16,6 +16,10 @@
 </p>
 
 <p align="center">
+  <strong>Live demo: <a href="https://fintracker.tofig.me">fintracker.tofig.me</a></strong>
+</p>
+
+<p align="center">
   <a href="#features">Features</a> |
   <a href="#engineering-highlights">Engineering</a> |
   <a href="#architecture">Architecture</a> |
