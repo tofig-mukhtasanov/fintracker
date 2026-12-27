@@ -6,21 +6,57 @@ test("the landing page links a privacy page that names who to contact", async ({
   page,
 }) => {
   const { check, summary } = checklist();
+  const pageErrors: string[] = [];
+  page.on("pageerror", (e) => pageErrors.push(e.message));
+  let limited = false;
+  page.on("response", (r) => {
+    if (r.status() === 429) limited = true;
+  });
+  // A resize or rotation skips a running view transition; skipping each one
+  // makes that deterministic.
+  await page.addInitScript(() => {
+    const counter = window as unknown as { skippedTransitions: number };
+    counter.skippedTransitions = 0;
+    const start = document.startViewTransition.bind(document);
+    document.startViewTransition = ((update: ViewTransitionUpdateCallback) => {
+      const transition = start(update);
+      transition.skipTransition();
+      counter.skippedTransitions++;
+      return transition;
+    }) as typeof document.startViewTransition;
+  });
 
   // The suite runs this right after the demo, which can empty nginx's per-address
-  // burst allowance; wait until the edge answers again instead of reading a 429 page.
+  // burst allowance; wait until the page and its files load without a 429.
   // The browser loads the page, since only it trusts the stack's local CA.
   await expect
-    .poll(async () => (await page.goto("/"))?.status(), {
-      timeout: 30_000,
-    })
-    .not.toBe(429);
+    .poll(
+      async () => {
+        limited = false;
+        await page.goto("/");
+        return limited;
+      },
+      { timeout: 30_000 },
+    )
+    .toBe(false);
+  pageErrors.length = 0;
   await page.getByRole("link", { name: "Privacy", exact: true }).click();
   await page.waitForURL(/\/privacy$/);
   await check(
     "the page has its heading",
     page.getByRole("heading", { level: 1, name: "Privacy" }),
   ).toBeVisible();
+  check(
+    "the link ran a view transition, which was skipped",
+    await page.evaluate(
+      () =>
+        (window as unknown as { skippedTransitions: number }).skippedTransitions,
+    ),
+  ).toBe(1);
+  check(
+    "a skipped view transition raises no page error",
+    pageErrors,
+  ).toEqual([]);
   const responsible = page.locator('section[aria-labelledby="who"]');
   await check(
     "it names a contact address",

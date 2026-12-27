@@ -30,10 +30,12 @@
     )
       return;
     return new Promise((resolve) => {
-      document.startViewTransition(async () => {
+      const transition = document.startViewTransition(async () => {
         resolve();
         await navigation.complete;
       });
+      // A resize skips a running transition, which rejects ready.
+      transition.ready.catch(() => {});
     });
   });
 
