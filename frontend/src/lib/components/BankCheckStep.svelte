@@ -71,8 +71,8 @@
       >
         <CategoryIcon {category} size="sm" />
         <span class="min-w-0 flex-1">
-          <span class="block truncate font-medium">{row.payee}</span>
-          <span class="block truncate text-xs text-muted">
+          <span class="block font-medium break-words">{row.payee}</span>
+          <span class="block text-xs text-pretty text-muted">
             {rowSummary(row, category?.name)}
           </span>
         </span>

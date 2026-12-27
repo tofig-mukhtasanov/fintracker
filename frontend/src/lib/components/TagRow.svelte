@@ -95,7 +95,7 @@
       {#if error}<p class="w-full text-sm text-danger" id="{id}-error">{error}</p>{/if}
     </form>
   {:else}
-    <span class="min-w-0 flex-1 truncate font-medium">#{tag.name}</span>
+    <span class="min-w-0 flex-1 font-medium break-words">#{tag.name}</span>
     <span class="text-sm text-muted">{tagUsesLabel(tag)}</span>
     <!-- eslint-disable svelte/no-navigation-without-resolve -- the current page -->
     <a

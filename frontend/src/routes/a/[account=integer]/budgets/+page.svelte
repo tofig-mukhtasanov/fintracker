@@ -110,7 +110,7 @@
             >
               <span class="flex items-center gap-3">
                 <CategoryIcon category={line.category} size="sm" />
-                <span class="min-w-0 flex-1 truncate font-medium">{line.category.name}</span>
+                <span class="min-w-0 flex-1 font-medium break-words">{line.category.name}</span>
                 <span class="text-sm whitespace-nowrap">
                   <Amount amount={line.spent} {currency} />
                   <span class="text-muted">of {money(line.limit)}</span>
@@ -139,7 +139,7 @@
               })}
             >
               <CategoryIcon {category} size="sm" />
-              <span class="min-w-0 flex-1 truncate font-medium">{category.name}</span>
+              <span class="min-w-0 flex-1 font-medium break-words">{category.name}</span>
               <span class="text-sm font-medium text-accent-fg">Set a limit</span>
             </a>
           </li>

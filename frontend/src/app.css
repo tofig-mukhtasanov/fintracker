@@ -80,6 +80,11 @@
   body {
     @apply min-h-full bg-canvas font-sans text-sm text-fg antialiased;
   }
+  h1,
+  h2,
+  h3 {
+    @apply text-balance;
+  }
   h1 {
     @apply text-2xl font-semibold tracking-[-0.02em];
   }

@@ -55,7 +55,7 @@
   <section aria-labelledby="account" class="flex flex-col gap-2">
     <h2 class="scroll-mt-20" id="account">Account</h2>
     <Card class="flex flex-wrap items-center gap-3">
-      <span class="min-w-0 flex-1">
+      <span class="min-w-0 flex-1 basis-48">
         <span class="block font-semibold">{account.name}</span>
         <span class="block text-sm text-muted">Amounts shown in {account.currency}</span>
       </span>

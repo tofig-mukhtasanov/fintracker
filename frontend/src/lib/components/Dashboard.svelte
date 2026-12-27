@@ -290,7 +290,7 @@
   {@const state = limit === null ? undefined : budgetState(line.amount, limit)}
   <span class="flex items-center gap-3">
     <CategoryIcon category={line.category ?? null} size="sm" />
-    <span class="flex-1 truncate font-medium">{line.name}</span>
+    <span class="min-w-0 flex-1 font-medium break-words">{line.name}</span>
     <span class="text-xs text-muted tabular-nums">{sharePercent(line.share)}</span>
     <Amount amount={line.amount} class="w-24 text-right" {currency} />
   </span>
