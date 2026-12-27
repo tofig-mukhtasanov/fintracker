@@ -91,19 +91,23 @@
     <span class="px-2 text-sm font-medium">Tick rows, then</span>
   {/if}
   <span class="flex-1"></span>
-  <label class="flex items-center gap-2">
-    <span class="sr-only">Category for the selected transactions</span>
-    <select bind:this={bulkCategory} class="input w-52" name="category_id">
-      <option disabled selected value="">Set category...</option>
-      <option value="none">Uncategorized</option>
-      {#each groups as group (group.name)}
-        <optgroup label={group.name}>
-          {#each group.categories as category (category.id)}
-            <option value={String(category.id)}>{category.icon} {category.name}</option>
-          {/each}
-        </optgroup>
-      {/each}
-    </select>
-  </label>
-  <Button aria-busy={bulkForm.pending} disabled={bulkForm.pending} variant="primary">Apply</Button>
+  <span class="flex min-w-0 grow items-center gap-2 sm:grow-0">
+    <label class="flex min-w-0 flex-1 items-center gap-2">
+      <span class="sr-only">Category for the selected transactions</span>
+      <select bind:this={bulkCategory} class="input w-full sm:w-52" name="category_id">
+        <option disabled selected value="">Set category...</option>
+        <option value="none">Uncategorized</option>
+        {#each groups as group (group.name)}
+          <optgroup label={group.name}>
+            {#each group.categories as category (category.id)}
+              <option value={String(category.id)}>{category.icon} {category.name}</option>
+            {/each}
+          </optgroup>
+        {/each}
+      </select>
+    </label>
+    <Button aria-busy={bulkForm.pending} disabled={bulkForm.pending} variant="primary">
+      Apply
+    </Button>
+  </span>
 </form>

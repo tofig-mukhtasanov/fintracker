@@ -5,6 +5,7 @@
   import Button from "#lib/ui/Button.svelte";
   import Card from "#lib/ui/Card.svelte";
   import CategoryIcon from "#lib/ui/CategoryIcon.svelte";
+  import DotList from "#lib/ui/DotList.svelte";
   import {
     amountMode,
     carriedFields,
@@ -71,12 +72,12 @@
       >
         <CategoryIcon {category} size="sm" />
         <span class="min-w-0 flex-1">
-          <span class="block font-medium break-words">{row.payee}</span>
-          <span class="block text-xs text-pretty text-muted">
-            {rowSummary(row, category?.name)}
+          <span class="flex items-baseline gap-3">
+            <span class="min-w-0 flex-1 font-medium break-words">{row.payee}</span>
+            <Amount amount={row.amount ?? 0} {currency} type={row.type} />
           </span>
+          <DotList class="block text-xs text-muted" parts={rowSummary(row, category?.name)} />
         </span>
-        <Amount amount={row.amount ?? 0} {currency} type={row.type} />
       </li>
     {/each}
   </ul>

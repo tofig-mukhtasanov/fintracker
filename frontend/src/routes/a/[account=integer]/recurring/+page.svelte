@@ -7,6 +7,7 @@
   import Button from "#lib/ui/Button.svelte";
   import Card from "#lib/ui/Card.svelte";
   import CategoryIcon from "#lib/ui/CategoryIcon.svelte";
+  import DotList from "#lib/ui/DotList.svelte";
   import EmptyState from "#lib/ui/EmptyState.svelte";
   import PageHeader from "#lib/ui/PageHeader.svelte";
   import { formatDay } from "#lib/utils/format.ts";
@@ -22,14 +23,14 @@
   const sections = $derived(byNextDate(data.repetitions));
   const perMonth = $derived(monthlyTotals(data.repetitions, data.categories));
 
-  const schedule = (row: Repetition) =>
-    [
-      row.next_date ? `Next ${formatDay(row.next_date, data.today)}` : "No more occurrences",
-      repeatsLabel(row.frequency).toLowerCase(),
-      endsPhrase(row.ending_condition)
-    ]
-      .filter(Boolean)
-      .join(" · ");
+  const scheduleParts = (row: Repetition) => [
+    row.next_date
+      ? `Next ${formatDay(row.next_date, data.today)}`.replaceAll(" ", "\u00a0")
+      : "No more occurrences",
+    repeatsLabel(row.frequency).toLowerCase(),
+    endsPhrase(row.ending_condition)
+  ];
+  const schedule = (row: Repetition) => scheduleParts(row).filter(Boolean).join(" · ");
 </script>
 
 <svelte:head>
@@ -97,17 +98,20 @@
             >
               <CategoryIcon {category} />
               <span class="min-w-0 flex-1">
-                <span class="block truncate font-medium">{row.transaction.payee}</span>
-                <span class="block text-xs text-pretty text-muted">
-                  {[schedule(row), category?.name].filter(Boolean).join(" · ")}
+                <span class="flex items-baseline gap-3">
+                  <span class="min-w-0 flex-1 truncate font-medium">{row.transaction.payee}</span>
+                  <Amount
+                    amount={row.transaction.amount}
+                    class="font-semibold"
+                    {currency}
+                    type={row.transaction.type}
+                  />
                 </span>
+                <DotList
+                  class="block text-xs text-muted"
+                  parts={[...scheduleParts(row), category?.name]}
+                />
               </span>
-              <Amount
-                amount={row.transaction.amount}
-                class="font-semibold"
-                {currency}
-                type={row.transaction.type}
-              />
             </a>
           </li>
         {/each}

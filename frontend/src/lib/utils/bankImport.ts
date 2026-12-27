@@ -33,8 +33,11 @@ export const NO_CATEGORY = "No category yet";
 
 export const rowStatus = (row: BankCheckRow): string => ROW_STATUS[row.status ?? "new"];
 
-export const rowSummary = (row: BankCheckRow, categoryName: string | undefined): string =>
-  [formatDate(row.date), categoryName ?? NO_CATEGORY, rowStatus(row)].join(" · ");
+export const rowSummary = (row: BankCheckRow, categoryName: string | undefined): string[] => [
+  formatDate(row.date),
+  categoryName ?? NO_CATEGORY,
+  rowStatus(row)
+];
 
 export const importLabel = (count: number | undefined, pending: boolean): string =>
   pending ? "Importing..." : count === 1 ? "Import 1 transaction" : `Import ${count} transactions`;

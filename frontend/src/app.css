@@ -78,7 +78,7 @@
     @apply h-full scroll-pt-20;
   }
   body {
-    @apply min-h-full bg-canvas font-sans text-sm text-fg antialiased;
+    @apply min-h-full bg-canvas font-sans text-sm text-pretty text-fg antialiased;
   }
   h1,
   h2,

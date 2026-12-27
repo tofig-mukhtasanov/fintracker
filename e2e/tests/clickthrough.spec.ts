@@ -632,8 +632,8 @@ test("a fresh user clicks through every page", async ({
     await page.getByRole("button", { name: "Add recurring", exact: true }).click();
     await page.waitForURL(/\/recurring(\?|$)/);
     check("add redirects with a notice", await notice()).toBe("Recurring transaction added.");
-    check("listed with its next occurrence first, then its schedule", await rowText("Rent")).toMatch(
-      /Rent Next \w{3} \w{3} 1(, \d{4})? · every month · ends after 3 times -\$800\.00/
+    check("listed with its amount, then its next occurrence and schedule", await rowText("Rent")).toMatch(
+      /Rent -\$800\.00 Next \w{3} \w{3} 1(, \d{4})? · every month · ends after 3 times/
     );
     await page.getByRole("link", { name: /^Rent,/ }).click();
     await page.waitForURL(/\/recurring\/modify\/\d+/);

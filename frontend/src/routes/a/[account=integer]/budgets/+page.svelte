@@ -110,10 +110,10 @@
             >
               <span class="flex items-center gap-3">
                 <CategoryIcon category={line.category} size="sm" />
-                <span class="min-w-0 flex-1 font-medium break-words">{line.category.name}</span>
-                <span class="text-sm whitespace-nowrap">
+                <span class="flex-1 font-medium break-words">{line.category.name}</span>
+                <span class="min-w-0 text-right text-sm">
                   <Amount amount={line.spent} {currency} />
-                  <span class="text-muted">of {money(line.limit)}</span>
+                  <span class="whitespace-nowrap text-muted">of {money(line.limit)}</span>
                 </span>
               </span>
               {@render meter(line.spent, line.limit, line.state)}
@@ -139,7 +139,7 @@
               })}
             >
               <CategoryIcon {category} size="sm" />
-              <span class="min-w-0 flex-1 font-medium break-words">{category.name}</span>
+              <span class="flex-1 font-medium break-words">{category.name}</span>
               <span class="text-sm font-medium text-accent-fg">Set a limit</span>
             </a>
           </li>

@@ -149,7 +149,9 @@
 
   <p class="text-center text-xs text-muted">
     Fintracker is open source under the MIT License.
-    <a class="underline" href="/third-party-licenses.md" rel="external">Third-party licenses</a>
+    <a class="whitespace-nowrap underline" href="/third-party-licenses.md" rel="external">
+      Third-party licenses
+    </a>
     {#if page.data.privacyPage}
       <span aria-hidden="true">|</span>
       <a class="underline" href={resolve("/privacy")}>Privacy</a>

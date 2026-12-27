@@ -4,7 +4,7 @@
   let { current }: { current: string } = $props();
 </script>
 
-<ol aria-label="Steps" class="flex flex-wrap gap-2 text-sm">
+<ol aria-label="Steps" class="grid grid-cols-2 gap-2 text-sm sm:flex sm:flex-wrap">
   {#each IMPORT_STEPS as item, index (item.id)}
     <li
       aria-current={item.id === current ? "step" : undefined}

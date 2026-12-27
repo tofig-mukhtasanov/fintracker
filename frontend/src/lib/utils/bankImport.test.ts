@@ -230,12 +230,16 @@ describe("checkSummary", () => {
 
 describe("check step", () => {
   it("summarises a row with its date, category and status", () => {
-    expect(rowSummary({ date: "2026-11-01", status: "duplicate" }, "Groceries")).toBe(
-      "Nov 1, 2026 · Groceries · Already in the account"
-    );
-    expect(rowSummary({ date: "2026-11-02" }, undefined)).toBe(
-      "Nov 2, 2026 · No category yet · New"
-    );
+    expect(rowSummary({ date: "2026-11-01", status: "duplicate" }, "Groceries")).toEqual([
+      "Nov 1, 2026",
+      "Groceries",
+      "Already in the account"
+    ]);
+    expect(rowSummary({ date: "2026-11-02" }, undefined)).toEqual([
+      "Nov 2, 2026",
+      "No category yet",
+      "New"
+    ]);
   });
 
   it("labels the import button by count and while it runs", () => {

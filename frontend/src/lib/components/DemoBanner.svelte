@@ -10,7 +10,7 @@
   class="flex flex-wrap items-center gap-x-3 gap-y-2 border-b border-line bg-subtle px-4 py-2 text-sm sm:px-6"
 >
   <FlaskConical aria-hidden="true" class="shrink-0 text-muted" size={16} />
-  <p class="min-w-0 flex-1">
+  <p class="min-w-0 flex-1 basis-64">
     <span class="font-semibold">This is a private demo.</span>
     It ends in {timeLeft}, then everything in it is deleted. Please do not enter real bank data.
   </p>
