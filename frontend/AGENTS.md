@@ -86,5 +86,9 @@ Tailwind 4. No component library.
   in testable modules: the auth flow in `src/lib/server/auth/oidc.ts` with its
   dependencies passed in, and the action helpers in `src/lib/utils/actions.ts`.
   Pages are covered by the browser suite in `e2e/`.
+- After a visible change, run `npm run layout` in `e2e/` against the running
+  stack and read `e2e/layout-report/summary.md` and its screenshots: it audits
+  every page at phone widths. Fix every error; ellipsis truncation is fine for
+  names in lists, not for status or schedule text.
 - A known defect gets an `it.fails` test of the correct behaviour, never a
   passing test of the broken one.
