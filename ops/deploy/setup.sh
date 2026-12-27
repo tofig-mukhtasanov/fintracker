@@ -6,7 +6,7 @@ set -euo pipefail
 here="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 files="$here/files"
 app=/opt/fintracker
-repo=https://github.com/t0fig/fintracker.git
+repo=https://github.com/tofig-mukhtasanov/fintracker.git
 docker_key_fingerprint=9DC858229FC7DD38854AE2D88D81803C0EBFCD88
 packages=(ca-certificates curl gnupg git openssl certbot nano)
 docker_packages=(docker-ce docker-ce-cli containerd.io docker-buildx-plugin docker-compose-plugin)

@@ -9,7 +9,7 @@ permissions:
   contents: read
 
 env:
-  IMAGE_PREFIX: ghcr.io/t0fig/fintracker
+  IMAGE_PREFIX: ghcr.io/tofig-mukhtasanov/fintracker
 
 jobs:
   backend:

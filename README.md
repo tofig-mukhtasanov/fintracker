@@ -10,7 +10,7 @@
 </p>
 
 <p align="center">
-  <a href="https://github.com/t0fig/fintracker/actions/workflows/ci.yml"><img alt="CI status" src="https://github.com/t0fig/fintracker/actions/workflows/ci.yml/badge.svg"></a>
+  <a href="https://github.com/tofig-mukhtasanov/fintracker/actions/workflows/ci.yml"><img alt="CI status" src="https://github.com/tofig-mukhtasanov/fintracker/actions/workflows/ci.yml/badge.svg"></a>
   <a href="LICENSE"><img alt="License: MIT" src="https://img.shields.io/badge/license-MIT-blue"></a>
   <img alt="Images for amd64 and arm64" src="https://img.shields.io/badge/images-amd64%20%7C%20arm64-2496ed">
 </p>

@@ -2,15 +2,15 @@
 # Runs the images CI tested and published, with Let's Encrypt certificates.
 services:
   iam:
-    image: ghcr.io/t0fig/fintracker-iam:${FINTRACKER_VERSION:?set FINTRACKER_VERSION to a published commit}
+    image: ghcr.io/tofig-mukhtasanov/fintracker-iam:${FINTRACKER_VERSION:?set FINTRACKER_VERSION to a published commit}
     build: !reset null
 
   api:
-    image: ghcr.io/t0fig/fintracker-api:${FINTRACKER_VERSION:?set FINTRACKER_VERSION to a published commit}
+    image: ghcr.io/tofig-mukhtasanov/fintracker-api:${FINTRACKER_VERSION:?set FINTRACKER_VERSION to a published commit}
     build: !reset null
 
   frontend:
-    image: ghcr.io/t0fig/fintracker-frontend:${FINTRACKER_VERSION:?set FINTRACKER_VERSION to a published commit}
+    image: ghcr.io/tofig-mukhtasanov/fintracker-frontend:${FINTRACKER_VERSION:?set FINTRACKER_VERSION to a published commit}
     build: !reset null
     environment:
       NODE_EXTRA_CA_CERTS: /etc/ssl/certs/ca-certificates.crt

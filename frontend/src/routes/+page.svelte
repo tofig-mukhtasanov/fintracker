@@ -91,7 +91,11 @@
           </Button>
         </form>
       {/if}
-      <Button href="https://github.com/t0fig/fintracker" rel="noreferrer" target="_blank">
+      <Button
+        href="https://github.com/tofig-mukhtasanov/fintracker"
+        rel="noreferrer"
+        target="_blank"
+      >
         View the source
       </Button>
     </div>

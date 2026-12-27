@@ -11,7 +11,7 @@ COPY package.json package-lock.json ./
 RUN npm ci --omit=dev
 
 FROM alpine:3.24
-LABEL org.opencontainers.image.source="https://github.com/t0fig/fintracker"
+LABEL org.opencontainers.image.source="https://github.com/tofig-mukhtasanov/fintracker"
 RUN apk add --no-cache libstdc++ libatomic && addgroup -S node && adduser -S node -G node
 COPY --from=build /usr/local/bin/node /usr/local/bin/node
 WORKDIR /app

@@ -1,5 +1,5 @@
 FROM quay.io/keycloak/keycloak:26.8.2
-LABEL org.opencontainers.image.source="https://github.com/t0fig/fintracker"
+LABEL org.opencontainers.image.source="https://github.com/tofig-mukhtasanov/fintracker"
 # Setting JAVA_OPTS replaces kc.sh's defaults (G1, JAVA_OPTS_KC_HEAP), so they are repeated here with Serial GC.
 ENV KC_DB=postgres \
     KC_HEALTH_ENABLED=true \

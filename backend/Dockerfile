@@ -13,7 +13,7 @@ RUN jlink \
       --output /jre
 
 FROM alpine:3.24
-LABEL org.opencontainers.image.source="https://github.com/t0fig/fintracker"
+LABEL org.opencontainers.image.source="https://github.com/tofig-mukhtasanov/fintracker"
 RUN addgroup -S app && adduser -S app -G app
 ENV JAVA_HOME=/opt/java
 ENV PATH="$JAVA_HOME/bin:$PATH"
