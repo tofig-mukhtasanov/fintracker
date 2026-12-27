@@ -36,7 +36,7 @@ done
 expect "only nginx publishes ports, 80 and 443" test "$(docker ps --format '{{.Names}} {{.Ports}}' | grep -E '(0\.0\.0\.0|\[::\]):' | sed -E 's/ .*//' | sort -u | paste -sd ' ')" = fintracker_reverse_proxy
 
 expect "https://$host/ answers 200" test "$(curl -s -o /dev/null -w '%{http_code}' "https://$host/")" = 200
-if ip -6 addr show scope global | grep -q inet6; then
+if grep -q inet6 <<<"$(ip -6 addr show scope global)"; then
   expect "https://$host/ answers 200 over IPv6" test "$(curl -6 -s -o /dev/null -w '%{http_code}' --max-time 10 "https://$host/")" = 200
 fi
 expect "http:// redirects to https://" test "$(curl -s -o /dev/null -w '%{http_code} %{redirect_url}' "http://$host/")" = "301 https://$host/"
